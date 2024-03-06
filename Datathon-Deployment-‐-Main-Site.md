@@ -7,11 +7,17 @@ This page will serve as a way for us to provide information about the event, sho
 3. **Theme Section**: Contains the Themes of the Datathon (If Applicable).
 4. **Sponsors section**: Contains the Sponsors of the Datathons, usually a logo image and link to their website.
 
-# Leaderboard Page
+# Leaderboard
 
+These pages are all responsible for showing leaderboard variants based on the available information. To make use of these pages, the site assumes that the following exists:
 
+* MongoDB Atlas Instance of the DS3 Datathon
+* Collection: `leaderboard` to exist on the instance
+* (To Show Content) Collection: `leaderboard` must have an entry
 
 ## Public Leaderboard
+
+This page is responsible
 
 ## Private Leaderboard
 
@@ -21,4 +27,4 @@ This page will serve as a way for us to provide information about the event, sho
 
 ## Datathon Page
 
-## Leaderboard Page
+## Leaderboard
