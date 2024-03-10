@@ -4,9 +4,7 @@ To collect responses from our Datathon Participants and Volunteers, we make use 
 
 This will be the first form, that can be filled out by a potential participant. The Web Dev will need to ensure the following fields are being collected with the appropriate response validations.
 
-## Setup
-
-### Response Validation
+## Response Validation
 
 These fields must exist on the forms, with the correct level of Response Validation as indicated in the table below.
 
@@ -20,7 +18,7 @@ These fields must exist on the forms, with the correct level of Response Validat
 | Country of Residence | Only allow for one selection else provide this message: `Select only 1 from above`                                             |
 | Dietary Restrictions | N/A                                                                                                                            |
 
-### Script Editor
+## Script Editor
 
 To collect the latest response from the form and store it on MongoDB Atlas, we will set a WebHook Request that sends a `POST` request to our server to save the response.
 
@@ -78,7 +76,8 @@ function onSubmit(e) {
 }
 ```
 
-**Steps**
+### Steps
+
 1. Open Google Forms and navigate to the Registration Form.
 2. Click on the **More** button (three vertical dots) in the top-right corner of the screen.
 3. Select **Script editor** from the dropdown menu.
@@ -101,4 +100,14 @@ function onSubmit(e) {
 
 # Volunteer Registration
 
-# Acceptance & RSVP Form
+This will be the form that will be filled out by volunteers. The Web Dev will need to ensure the following fields are being collected with the appropriate response validations. Once enough volunteers exist, the Web Dev Team will require a list of Emails from the Events Team to create Login Credentials for each volunteer to access the Admin Site for QR Code Scanning.
+
+## Response Validation
+
+These fields must exist on the form, with the correct level of Response Validation as indicated in the table below.
+
+| Form Field   | Response Validation                                                                    |
+|--------------|:---------------------------------------------------------------------------------------|
+| Email        | Check if the input is **Text** and **Email** else provide this message: `Invalid email`|
+
+
