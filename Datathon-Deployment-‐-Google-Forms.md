@@ -4,6 +4,12 @@ To collect responses from our Datathon Participants and Volunteers, we make use 
 
 This will be the first form, that can be filled out by a potential participant. The Web Dev will need to ensure the following fields are being collected with the appropriate response validations.
 
+## Setup
+
+### Response Validation
+
+These fields must exist on the forms, with the correct level of Response Validation as indicated in the table below.
+
 | Form Field   | Response Validation                                                                                                                    |
 |--------------|:---------------------------------------------------------------------------------------------------------------------------------------|
 | First Name   |  N/A                                                                                                                                   |
@@ -13,13 +19,6 @@ This will be the first form, that can be filled out by a potential participant. 
 | School       | Only allow for one selection else provide this message: `Select only 1 from above`                                                     |   
 | Country of Residence | Only allow for one selection else provide this message: `Select only 1 from above`                                             |
 | Dietary Restrictions | N/A                                                                                                                            |
-
-## Setup
-
-The Web Dev Team must ensure the following:
-
-- Implementation of the above Response Validations
-- Implementation of the Google Apps Script to collect responses to MongoDB Atlas
 
 ### Script Editor
 
