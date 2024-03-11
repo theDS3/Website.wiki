@@ -9,9 +9,20 @@ The Acceptance Email will be sent out to participants who have met the criteria 
 - **Communications**: Related to reaching out to use and/or the Discord Server
 - **Next Steps**: General Information of what to expect.
 
-[Here](https://github.com/theDS3/Website/files/14551341/Acceptance.Email.-.Datathon.2024.pdf) is an example Acceptance Email that was used for Datathon 2024.
+[Here](https://github.com/theDS3/Website/files/14553241/Acceptance.Email.-.Datathon.2024.pdf) is an example Acceptance Email that was used for Datathon 2024.
 
 # Hacker Package Email
+
+The Hacker Package Email will be sent out to participant once submissions have closed, it will include the following information
+
+- **DS3Id**: This is the special QR Code we generate for each of the participants. This will be provided to the user as an Attachment called `DS3Id.jpeg`
+- **Kick-off Day**: Details about information about when the Datathon will begin
+- **Datathon Starter Pack** and/or **Hacker Checklist**: General List of items for participants to look into like the Rule Book, Schedules, Team Declaration Form and Discord Server Link
+
+[Here](https://github.com/theDS3/Website/files/14553245/Hacker.Package.-.Datathon.2024.pdf) is an example Hacker Package Email that was used for Datathon 2024.
+
+
+
 
 # Edit Emails
 
