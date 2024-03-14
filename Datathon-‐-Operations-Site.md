@@ -34,7 +34,7 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
    ```bash
    # Header Secret
-   VALIDATION_SECRET='openssl rand -base64 32'
+   VALIDATION_SECRET=''
    NEXT_PUBLIC_VALIDATION_SECRET='insert-validation-secret'
 
    # MongoDB Congifurations
@@ -43,7 +43,7 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
    # Next-Auth Configurations
    NEXTAUTH_URL='https://datathon-ops.ds3utsc.com/'
-   NEXTAUTH_SECRET='openssl rand -base64 32'
+   NEXTAUTH_SECRET=''
    ```
 
 3. Generate `VALIDATION_SECRET` using the following command
@@ -64,52 +64,66 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 1. Log In to the Netlify using the `devDS3` GitHub Account
 
-2. Click the `Deploy with GitHub` button and authenticate
+2. Click the `Add new site` Button
 
-3. Use the dropdown above to select `theDS3` organization
+3. Click the `Import an existing project` option from the dropdown
 
-4. Select the `Website` Repository
+4. Click the `Deploy with GitHub` button and authenticate
 
-5. Change the `Branch to deploy` from `main` to `datathon-ops`
+5. Use the dropdown above to select `theDS3` organization
 
-6. Scroll down and click the `Add environmental variables` and add the above list of key-value pairs
+6. Select the `Website` Repository
 
-7. Add this environmental variable for Netlify only: `NEXT_FORCE_EDGE_IMAGES=true`
+7. Change the `Branch to deploy` from `main` to `datathon-ops`
 
-8. Once all the above environmental variables have been added, click `Deploy Website` and monitor the Deploy log for any issues
+8. Scroll down and click the `Add environmental variables` and add the above list of key-value pairs
 
-9. Once the site has been successfully deployed, go to the side bar and click `Domain Management`
+9. Add this environmental variable for Netlify only: `NEXT_FORCE_EDGE_IMAGES=true`
 
-10 Click `Add Domain` Button
+10. Once all the above environmental variables have been added, click `Deploy Website` and monitor the Deploy log for any issues
 
-11. Update the site domain to `datathon-ops.ds3utsc.com` and then click `Add subdomain`
+11. Once the site has been successfully deployed, go to the side bar and click `Domain Management`
 
-12. Visit [https://datathon-ops.ds3utsc.com/](https://datathon-ops.ds3utsc.com/) to see if the site is accessible.
+12. Click `Add Domain` Button
+
+13. Update the site domain to `datathon-ops.ds3utsc.com` and then click `Add subdomain`
+
+14. Visit [https://datathon-ops.ds3utsc.com/](https://datathon-ops.ds3utsc.com/) to see if the site is accessible.
 
 ## Testing Site
 
-After deploying the site, there needs to be some tests done manually to see if the site is working as expected
-
-### Mock Date
-
-We will need to load the Database with fake participants and volunteers. This can be done using the 2 POST requests found at `\{participant|volunteer}\seed`.
+After deploying the site, there needs to be some tests done manually to see if the site is working as expected. We will do this by first creating mock participants and volunteers and using them to log in and test the QR Code Scanner.
 
 To Mock Participants, run the following command with the query params filled:
 
 ```bash
 curl --location
-  --request POST 'http://localhost:3000/api/participant/seed?numOfParticipants=10&startDate=<START_DATE>&endDate=<END_DATE>&dayStep=1' \
+  --request POST 'http://localhost:3000/api/participant/seed?numOfParticipants=<INT>&startDate=<YYYY-MM-DD>&endDate=<YYYY-MM-DD>&dayStep=<INT>' \
   --header 'ds3-secret: <VALIDATION_SECRET>'
 ```
+
+Save the above data, as it will contain QR Codes which will be used for both testing and teaching the volunteers how to use the site.
 
 To Mock Volunteers, run the following command with the query params filled:
 
 ```bash
 curl --location
-  --request POST 'http://localhost:3000/api/volunteer/seed?numOfVolunteers=5' \
+  --request POST 'http://localhost:3000/api/volunteer/seed?numOfVolunteers=<INT>' \
   --header 'ds3-secret: <VALIDATION_SECRET>'
 ```
 
+Save the above date, as it will contain mock logins to be used to test the Authentication and QR Code Scanner
+
 For more information about how the data is generated check the respective files: [Participant](https://github.com/theDS3/Website/blob/admin-final/src/app/api/participant/seed/route.ts), [Volunteer](https://github.com/theDS3/Website/blob/admin-final/src/app/api/volunteer/seed/route.ts)
+
+
+### Cases
+
+1. Check if you can authenticate using one of the Mock Volunteer 
+
+2. Check if the QR Code Scanner works, by using 
+
+
+
 
 
