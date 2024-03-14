@@ -86,6 +86,30 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 12. Visit [https://datathon-ops.ds3utsc.com/](https://datathon-ops.ds3utsc.com/) to see if the site is accessible.
 
-## Register Volunteers
+## Testing Site
+
+After deploying the site, there needs to be some tests done manually to see if the site is working as expected
+
+### Mock Date
+
+We will need to load the Database with fake participants and volunteers. This can be done using the 2 POST requests found at `\{participant|volunteer}\seed`.
+
+To Mock Participants, run the following command with the query params filled:
+
+```bash
+curl --location
+  --request POST 'http://localhost:3000/api/participant/seed?numOfParticipants=10&startDate=<START_DATE>&endDate=<END_DATE>&dayStep=1' \
+  --header 'ds3-secret: <VALIDATION_SECRET>'
+```
+
+To Mock Volunteers, run the following command with the query params filled:
+
+```bash
+curl --location
+  --request POST 'http://localhost:3000/api/volunteer/seed?numOfVolunteers=5' \
+  --header 'ds3-secret: <VALIDATION_SECRET>'
+```
+
+For more information about how the data is generated check the respective files: [Participant](https://github.com/theDS3/Website/blob/admin-final/src/app/api/participant/seed/route.ts), [Volunteer](https://github.com/theDS3/Website/blob/admin-final/src/app/api/volunteer/seed/route.ts)
 
 
