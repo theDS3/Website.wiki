@@ -74,8 +74,17 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 6. Scroll down and click the `Add environmental variables` and add the above list of key-value pairs
 
-7. Once all the above environmental variables have been added, click `Deploy Website` and monitor the Deploy log for any issues
+7. Add this environmental variable for Netlify only: `NEXT_FORCE_EDGE_IMAGES=true`
 
+8. Once all the above environmental variables have been added, click `Deploy Website` and monitor the Deploy log for any issues
+
+9. Once the site has been successfully deployed, go to the side bar and click `Domain Management`
+
+10 Click `Add Domain` Button
+
+11. Update the site domain to `datathon-ops.ds3utsc.com` and then click `Add subdomain`
+
+12. Visit [https://datathon-ops.ds3utsc.com/](https://datathon-ops.ds3utsc.com/) to see if the site is accessible.
 
 ## Register Volunteers
 
