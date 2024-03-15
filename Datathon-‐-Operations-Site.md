@@ -91,6 +91,8 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 After deploying the site, some tests need to be done manually to see if the site is working as expected. We will do this by creating mock participants and volunteers and using them to log in and test the QR Code Scanner.
 
+### Generate Data
+
 To Mock Participants, run the following command with the query params filled:
 
 ```bash
@@ -120,11 +122,15 @@ For more information about how the data is generated check the respective files:
 
 2. Check if the QR Code Scanner works by using one of the Mock Participants
 
-3. Check if you can Check-In the Mock Participant
+3. Check if the Mock Participant can be Checked In
 
-4. Check if you can update the service usage for the Mock Participant
+4. Check if the Mock Participant can have their service usage updated
 
-5. Check if you can Logout
+5. Check if the Mock Volunteer
+
+Once the above testing is complete, remove all mock volunteers from the Database and Create a list of images that can be used to train the volunteers
+
+
 
 
 
