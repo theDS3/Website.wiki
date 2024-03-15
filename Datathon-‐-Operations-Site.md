@@ -9,11 +9,17 @@ We will assume that you have already cloned the [Website](https://github.com/the
 
 ## MongoDB Atlas
 
-1. Sign in to the DS3 Developers [MongoDB Atlas](https://account.mongodb.com/account/login), and check to see if the `azure-datathon` cluster is active, if it not activate it
+1. Sign in to the DS3 Developers [MongoDB Atlas](https://account.mongodb.com/account/login) using the DS3 Developer Google Account
 
-2. Go to `Database Access` and generate a new password for user `netlify-datathon-admin` 
+2. Check to see if the `azure-datathon` cluster is active, if it not activate it
 
-3. Save the `<PASSWORD>` to be used for Deployment
+3. Go to the Sidebar to look for `Database Access`
+
+4. Select the User Name: `netlify-datathon-admin` and Click `EDIT`
+
+5. Click `Edit Password` 
+
+6. Click `Autogenerate Secure Password` save the `<PASSWORD>` to be used for Deployment
 
 ## In-Person Event Configurations
 
@@ -89,7 +95,7 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 ## Testing Site
 
-After deploying the site, some tests need to be done manually to see if the site is working as expected. We will do this by creating mock participants and volunteers and using them to log in and test the QR Code Scanner.
+After deploying the site, some tests are need to be done manually to see if the site is working as expected. We will do this by creating mock participants and volunteers and using them to log in and test the QR Code Scanner.
 
 ### Generate Data
 
@@ -101,7 +107,7 @@ curl --location
   --header 'ds3-secret: <VALIDATION_SECRET>'
 ```
 
-Please save the above data, since it will include QR Codes which will be used for both testing and teaching the volunteers how to use the site.
+Please save the above data, since it will include QR Codes which will be used for testing the QR Code Scanner.
 
 To Mock Volunteers, run the following command with the query params filled:
 
@@ -111,7 +117,7 @@ curl --location
   --header 'ds3-secret: <VALIDATION_SECRET>'
 ```
 
-Save the above date, as it will contain mock logins to be used to test the Authentication and QR Code Scanner
+Please save the above data, as it will contain mock logins to be used to test the Authentication and QR Code Scanner
 
 For more information about how the data is generated check the respective files: [Participant](https://github.com/theDS3/Website/blob/admin-final/src/app/api/participant/seed/route.ts), [Volunteer](https://github.com/theDS3/Website/blob/admin-final/src/app/api/volunteer/seed/route.ts)
 
@@ -128,12 +134,12 @@ For more information about how the data is generated check the respective files:
 
 5. Check if the Mock Volunteer
 
-Once the above testing is complete, remove all mock volunteers from the Database and Create a list of images that can be used to train the volunteers
+Once the above testing is complete, remove all databases from MongoDB Atlas
 
 ## Participant Emails
 
 - **Acceptance**: Will be sent out to participants who have met the criteria of the Datathon [(Example from Datathon 2024)](https://github.com/theDS3/Website/files/14553241/Acceptance.Email.-.Datathon.2024.pdf).
-- **Hacker Package**: Will be sent out to participants once submissions have closed [(Example from Datathon 2024)](https://github.com/theDS3/Website/files/14553245/Hacker.Package.-.Datathon.2024.pdf).
+- **Hacker Package**: Will be sent out to participants once registrations have been closed [(Example from Datathon 2024)](https://github.com/theDS3/Website/files/14553245/Hacker.Package.-.Datathon.2024.pdf).
 
 ### Edit Emails
 
@@ -194,23 +200,25 @@ For more details, check out the official docs for [manual setup](https://react.e
 
 ### Email Sending
 
-To send official emails to participants, we will make use of the `thedatasciencecube@gmail.com` email address. We will also require an [App-Specific Password](https://myaccount.google.com/apppasswords) to send emails using the above address. There also needs to be a new Email Banner Image for the Datathon.
+To send official emails to participants, we will make use of the `thedatasciencecube@gmail.com` email address. We will also require an [App-Specific Password](https://myaccount.google.com/apppasswords) to send emails using the above address. There also needs to be a new Email Banner Image for the Datathon, for which talk to the Design Team about this.
 
 #### Environmental Variables
 
-The below environment variables are to be used when sending emails to participants, just add then to the `.env.staging`
+The below environment variables are to be used when sending emails to participants, just add then to the `.env.staging`.
+
+For the Email Banner, create a new commit to the `datathon-ops` to upload it to GitHub and update the Image URL below. 
 
 ```bash
 GMAIL_USER='thedatasciencecube@gmail.com'
 GMAIL_PASSWORD='<app-specific-password>'
-EMAIL_BANNER_IMAGE_URL='https://github.com/theDS3/Website/blob/main/src/public/Datathon/email-banner.png?raw=true'
+EMAIL_BANNER_IMAGE_URL='https://github.com/theDS3/Website/blob/<branch>/src/<folder-path>/email-banner.png?raw=true'
 ```
 
 #### Steps
 
 To send emails to participants with either Acceptance or Hacker Packages, follow the below steps
 
-1. Clone the `Website` repository and select the `operations` branch
+1. Clone the `Website` repository and select the `datathon-ops` branch
 
 2. Configure the above environment variables and Banner Images
 
@@ -230,7 +238,9 @@ To send emails to participants with either Acceptance or Hacker Packages, follow
 
 ## Register Volunteers 
 
-Once the Volunteer registration form has been closed, talk to the Events Team to gather the final list of volunteer emails and generate the volunteer logins as follows:
+Once the Volunteer registration form has been closed, talk to the Events Team to gather the final list of volunteer emails and generate the volunteer logins. This will only work on the local server and not on the Netlify Servers.
+
+Use the below command to create the logins:
 
 ```bash
  curl --location 'http://localhost:3000/api/volunteer' \
@@ -240,8 +250,6 @@ Once the Volunteer registration form has been closed, talk to the Events Team to
 ```
 
 Once you get a final response, send the emails and passwords to the Events Team who will send them to the volunteers
-
-## Site Usage Instructions
 
 ## Cleanup
 
@@ -260,3 +268,9 @@ Once you get a final response, send the emails and passwords to the Events Team 
 7. Scroll down to the last card on the page, which should be titled `Danger Zone`
 
 8. Select `Delete this site` and provide the site name to `Delete`
+
+9. Delete the `.env.staging`
+
+   ```bash
+   rm .env.staging
+   ```
