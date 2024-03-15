@@ -24,8 +24,8 @@ To collect the latest response from the form and store it on MongoDB Atlas, we w
 
 This is an example implementation used for the 2024 Datathon Form.
 ```js
-var POST_URL = "https://api.ds3utsc.com/api/registration";   // URL of that accepts a POST Request
-const VALIDATION_SECRET = "<insert-validation-secret>";      // Used to verify if requests are authentic or not
+var POST_URL = "https://datathon-ops.ds3utsc.com/api/registration";   // URL of that accepts a POST Request
+const VALIDATION_SECRET = "<insert-validation-secret>";               // Used to verify if requests are authentic or not
 var payload = {};
 
 function onSubmit(e) {
