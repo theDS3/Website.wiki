@@ -11,7 +11,7 @@ We will assume that you have already cloned the [Website](https://github.com/the
 
 1. Sign in to the DS3 Developers [MongoDB Atlas](https://account.mongodb.com/account/login) using the DS3 Developer Google Account
 
-2. Check to see if the `azure-datathon` cluster is active, if it not activate it
+2. Check to see if the `azure-datathon` cluster is active, if it is not activated then activate it
 
 3. Go to the Sidebar to look for `Database Access`
 
@@ -19,7 +19,7 @@ We will assume that you have already cloned the [Website](https://github.com/the
 
 5. Click `Edit Password` 
 
-6. Click `Autogenerate Secure Password` save the `<PASSWORD>` to be used for Deployment
+6. Click `Autogenerate Secure Password` and save the `<PASSWORD>` to be used for Deployment
 
 ## In-Person Event Configurations
 
