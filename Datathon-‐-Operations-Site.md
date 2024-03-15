@@ -206,7 +206,7 @@ GMAIL_PASSWORD='<app-specific-password>'
 EMAIL_BANNER_IMAGE_URL='https://github.com/theDS3/Website/blob/main/src/public/Datathon/email-banner.png?raw=true'
 ```
 
-#### Deploy
+#### Steps
 
 To send emails to participants with either Acceptance or Hacker Packages, follow the below steps
 
@@ -230,6 +230,33 @@ To send emails to participants with either Acceptance or Hacker Packages, follow
 
 ## Register Volunteers 
 
+Once the Volunteer registration form has been closed, talk to the Events Team to gather the final list of volunteer emails and generate the volunteer logins as follows:
+
+```bash
+ curl --location 'http://localhost:3000/api/volunteer' \
+  --header 'ds3-secret: <VALIDATION_SECRET>'
+  --header 'Content-Type: application/json' \
+  --data '{"emails": ["<EMAIL_1>", "<EMAIL_2>", ..., "<EMAIL_N>"] }'
+```
+
+Once you get a final response, send the emails and passwords to the Events Team who will send them to the volunteers
+
 ## Site Usage Instructions
 
 ## Cleanup
+
+1. Follow the instructions in Cleanup for [Google Forms](https://github.com/theDS3/Website/wiki/Datathon-%E2%80%90-Google-Forms#cleanup)
+
+2. Follow the instructions in Cleanup for [Main Site](https://github.com/theDS3/Website/wiki/Datathon-%E2%80%90-Main-Site#cleanup)
+
+3. Remove all MongoDB Databases: `prod` and `dev`
+
+4. Log In to the Netlify using the `devDS3` GitHub Account
+
+5. Select from the `Sites` Card the site called `datathon-ops.ds3utsc.com`
+
+6. Select the `Site Configuration` Button
+
+7. Scroll down to the last card on the page, which should be titled `Danger Zone`
+
+8. Select `Delete this site` and provide the site name to `Delete`
