@@ -58,8 +58,25 @@ Once official dates have been set for the Datathon then:
 1. Update these 2 variables: `datathonStartDate` && `datathonEndDate`: Crucial for the Leaderboard Page 
 2. Create an appropriate Datathon Page:
    - Include the Sponsor Logos and Descriptions
-   - Include the Offical Registration Form
+   - Include the Offical Registration Form Link
 3. Create a new Upcoming Event on the Main Page after the Teams Section for the Datathon
+
+After all the required changes are complete for the Datathon, follow the instructions in the [CONTRIBUTING.md](https://github.com/theDS3/Website/blob/main/CONTRIBUTING.md) to deploy it to the development site and once you have a final sign-off you are free to deploy to the production site.
+
+# Deployment
+
+1. Login to Netlify using the `devDS3` GitHub Account
+
+2. Select from the Sites Card the site called `ds3utsc.com`
+
+3. Click the `Deploy` Tab on the Sidebar
+
+4. Click `Unlock to start auto publishing` Button
+
+5. Merge the new changes from `dev` to `main`
+
+6. Monitor the Deploy
+
 4. Update the Environmental Variables on Netlify used to access MongoDB Atlas: Crucial for the Leaderboard Page
    - Generate the `<PASSWORD>` for the Database User `netlify-datathon-leaderboard` and use it below
    - For Development Site:
@@ -76,7 +93,7 @@ Once official dates have been set for the Datathon then:
       MONGO_DB='prod'
       ```
 
-After all the required changes are complete for the Datathon, follow the instructions in the [CONTRIBUTING.md](https://github.com/theDS3/Website/blob/main/CONTRIBUTING.md) to deploy it to the development site and once you have a final sign-off you are free to deploy to the production site.
+
 
 # Cleanup
 
