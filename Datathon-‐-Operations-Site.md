@@ -21,7 +21,7 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 ## Environmental Variables
 
-1. Create a `.env.staging` file inside the root folder of `Website` repository
+1. Create a `.env.staging` file inside the root folder of the `Website` repository
 
     ```bash
     touch .env.staging
@@ -79,7 +79,7 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 10. Once all the above environmental variables have been added, click `Deploy Website` and monitor the Deploy log for any issues
 
-11. Once the site has been successfully deployed, go to the side bar and click `Domain Management`
+11. Once the site has been successfully deployed, go to the sidebar and click `Domain Management`
 
 12. Click `Add Domain` Button
 
@@ -89,7 +89,7 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 ## Testing Site
 
-After deploying the site, there needs to be some tests done manually to see if the site is working as expected. We will do this by first creating mock participants and volunteers and using them to log in and test the QR Code Scanner.
+After deploying the site, some tests need to be done manually to see if the site is working as expected. We will do this by creating mock participants and volunteers and using them to log in and test the QR Code Scanner.
 
 To Mock Participants, run the following command with the query params filled:
 
@@ -99,7 +99,7 @@ curl --location
   --header 'ds3-secret: <VALIDATION_SECRET>'
 ```
 
-Save the above data, as it will contain QR Codes which will be used for both testing and teaching the volunteers how to use the site.
+Please save the above data, since it will include QR Codes which will be used for both testing and teaching the volunteers how to use the site.
 
 To Mock Volunteers, run the following command with the query params filled:
 
@@ -118,7 +118,13 @@ For more information about how the data is generated check the respective files:
 
 1. Check if you can authenticate using one of the Mock Volunteer 
 
-2. Check if the QR Code Scanner works, by using 
+2. Check if the QR Code Scanner works by using one of the Mock Participants
+
+3. Check if you can Check-In the Mock Participant
+
+4. Check if you can update the service usage for the Mock Participant
+
+5. Check if you can Logout
 
 
 
