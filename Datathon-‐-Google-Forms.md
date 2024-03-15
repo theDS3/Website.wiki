@@ -25,7 +25,7 @@ To collect the latest response from the form and store it on MongoDB Atlas, we w
 This is an example implementation used for the 2024 Datathon Form.
 ```js
 var POST_URL = "https://datathon-ops.ds3utsc.com/api/registration";   // URL of that accepts a POST Request
-const VALIDATION_SECRET = "<insert-validation-secret>";               // Used to verify if requests are authentic or not
+const VALIDATION_SECRET = "<insert-validation-secret>";             // Used to verify if requests are authentic or not
 var payload = {};
 
 function onSubmit(e) {
@@ -72,6 +72,7 @@ function onSubmit(e) {
     contentType: "application/json",
     payload: JSON.stringify(payload),
   };
+
   UrlFetchApp.fetch(POST_URL, options);
 }
 ```
@@ -82,7 +83,7 @@ function onSubmit(e) {
 2. Click on the **More** button (three vertical dots) in the top-right corner of the screen.
 3. Select **Script editor** from the dropdown menu.
 4. Create a new App Script File by clicking the **+** Button.
-5. Implement the above code with any necessary changes.
+5. Implement the above code with any necessary changes and save changes.
 6. Move over to the Side Menu and click the Option called **Trigger**.
 7. Click **Add Trigger**.
 8. When the Modal pops up, ensure the options are as follows and click **Save** to deploy it.
