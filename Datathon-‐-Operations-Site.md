@@ -7,8 +7,6 @@ The Operations Site is on the branch called `datathon-ops` and is used for the f
 
 We will assume that you have already cloned the [Website](https://github.com/theDS3/Website/tree/admin-final/src) and switched to the `datathon-ops` branch
 
-# Setup
-
 ## MongoDB Atlas
 
 1. Sign in to the DS3 Developers [MongoDB Atlas](https://account.mongodb.com/account/login), and check to see if the `azure-datathon` cluster is active, if it not activate it
@@ -16,7 +14,6 @@ We will assume that you have already cloned the [Website](https://github.com/the
 2. Go to `Database Access` and generate a new password for user `netlify-datathon-admin` 
 
 3. Save the `<PASSWORD>` to be used for Deployment
-
 
 ## In-Person Event Configurations
 
