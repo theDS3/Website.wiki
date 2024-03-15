@@ -53,6 +53,20 @@ This page will be similar to the above leaderboard, except it will display the p
 
 # Setup
 
+## MongoDB Atlas
+
+1. Sign in to the DS3 Developers [MongoDB Atlas](https://account.mongodb.com/account/login) using the DS3 Developer Google Account
+
+2. Check to see if the `azure-datathon` cluster is active, if it is not activated then activate it
+
+3. Go to the Sidebar to look for `Database Access`
+
+4. Select the User Name: `netlify-datathon-leaderboard` and Click `EDIT`
+
+5. Click `Edit Password` 
+
+6. Click `Autogenerate Secure Password` and save the `<PASSWORD>` to be used for Deployment
+
 Once official dates have been set for the Datathon then: 
 
 1. Update these 2 variables: `datathonStartDate` && `datathonEndDate`: Crucial for the Leaderboard Page 
@@ -93,13 +107,18 @@ After all the required changes are complete for the Datathon, follow the instruc
       MONGO_DB='prod'
       ```
 
-
-
 # Cleanup
 
 1. Update these 2 variables: `datathonStartDate` && `datathonEndDate`: Crucial for the Leaderboard Page to show the current text
+
 2. Replace the Datathon Page with a CountDownTimer to build anticipation for the next Datathon
+
 3. Replace Upcoming Event on the Main Page with the next event else remove the section
+
 4. Export the Final Leaderboard Document and place it here
+
 5. Ensure the users can access all the previous Final Leaderboards from the Past Leaderboard Page
+
 6. Remove all data from the MongoDB Collection: `leaderboard`
+
+7. Deploy the changes and `Lock Auto-Publishing`
