@@ -227,3 +227,9 @@ To send emails to participants with either Acceptance or Hacker Packages, follow
        --header 'Content-Type: application/json' \
        --data-raw '{"emails": ["<EMAIL_1>", "<EMAIL_2>", ..., "<EMAIL_N>"] }'
     ```
+
+## Register Volunteers 
+
+## Site Usage Instructions
+
+## Cleanup
