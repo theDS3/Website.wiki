@@ -80,7 +80,7 @@ Once official dates have been set for the Datathon then:
 
 After all the required changes are complete for the Datathon, follow the instructions in the [CONTRIBUTING.md](https://github.com/theDS3/Website/blob/main/CONTRIBUTING.md) to deploy it to the development site and once you have a final sign-off you are free to deploy to the production site.
 
-# Deployment
+## Deployment
 
 1. Login to Netlify using the `devDS3` GitHub Account
 
