@@ -71,11 +71,11 @@ Once official dates have been set for the Datathon then:
 
 1. Update these 2 variables: `datathonStartDate` && `datathonEndDate` [(Permalink)](https://github.com/theDS3/Website/blob/4d771b423725b2ad1972fdd5a4b3377cf9f9afa3/src/utils/datathon.ts#L3-L4)
    - Leaderboard Page (except Past) will query and render if a user visits the site during those days
-   - Updates the `robots.txt` to ensure Datathon Pages will be rendered
+   - Updates the `robots.txt` to ensure Datathon Pages will be seen by search engines
 2. Create an appropriate Datathon Page:
    - Include the Sponsor Logos and Descriptions
    - Include the Offical Registration Form Link
-   - If the event is to be held with MLH, make use of the MLH [Badge](https://github.com/theDS3/Website/blob/main/src/components/Datathon/MLH/index.tsx) component
+   - If the event is to be held with MLH, make use of the MLH [Badge](https://github.com/theDS3/Website/blob/main/src/components/Datathon/MLH/index.tsx) 
 3. Create a new Upcoming Event on the Main Page after the Teams Section for the Datathon
 
 After all the required changes are complete for the Datathon, follow the instructions in the [CONTRIBUTING.md](https://github.com/theDS3/Website/blob/main/CONTRIBUTING.md) to deploy it to the development site and once you have a final sign-off you are free to deploy to the production site.
