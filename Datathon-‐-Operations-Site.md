@@ -11,7 +11,7 @@ We will assume that you have already cloned the [Website](https://github.com/the
 
 1. Sign in to the DS3 Developers [MongoDB Atlas](https://account.mongodb.com/account/login) using the DS3 Developer Google Account
 
-2. Check to see if the `azure-datathon` cluster is active, if it is not activated then activate it
+2. Check to see if the `aws-ds3-datathon` cluster is active, if it is not activated then activate it
 
 3. Go to the Sidebar to look for `Database Access`
 
@@ -95,7 +95,13 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
 
 ## Testing Site
 
-After deploying the site, some tests are need to be done manually to see if the site is working as expected. We will do this by creating mock participants and volunteers and using them to log in and test the QR Code Scanner.
+After deploying the site, some tests need to be done manually to see if the site is working as expected. We will do this by creating mock participants and volunteers and using them to log in and test the QR Code Scanner. You will notice that the requests will go to `localhost:3000` instead of `datathon-ops.ds3utsc.com`, this is because these endpoints are not required on the production site and are only used to debug and test locally. 
+
+Ensure that you have the above `.env.staging` and to start the local server make use of the below.
+
+```bash
+pnpm staging
+```
 
 ### Generate Data
 
@@ -121,10 +127,13 @@ Please save the above data, as it will contain mock logins to be used to test th
 
 For more information about how the data is generated check the respective files: [Participant](https://github.com/theDS3/Website/blob/admin-final/src/app/api/participant/seed/route.ts), [Volunteer](https://github.com/theDS3/Website/blob/admin-final/src/app/api/volunteer/seed/route.ts)
 
-
 ### Cases
 
+You can now visit [https://datathon-ops.ds3utsc.com/](https://datathon-ops.ds3utsc.com/) to go through with the tests below
+
 1. Check if you can authenticate using one of the Mock Volunteer 
+
+2. Check if the QR Scanner will turn on and turn off after approximately 10 seconds
 
 2. Check if the QR Code Scanner works by using one of the Mock Participants
 
@@ -132,7 +141,7 @@ For more information about how the data is generated check the respective files:
 
 4. Check if the Mock Participant can have their service usage updated
 
-5. Check if the Mock Volunteer
+5. Check if the Mock Volunteer can Log out and Log back in later
 
 Once the above testing is complete, remove all databases from MongoDB Atlas
 
@@ -143,7 +152,7 @@ Once the above testing is complete, remove all databases from MongoDB Atlas
 
 ### Edit Emails
 
-We make use of [react-email](https://react.email/docs/introduction), to create the personalized emails sent to each participant. To make changes to the already existing templates follow the instructions below.
+We use [react-email](https://react.email/docs/introduction), to create the personalized emails sent to each participant. To make changes to the already existing [templates](https://github.com/theDS3/Website/tree/datathon-ops/src/components/Emails) follow the instructions below.
 
 #### Folder Structure
 ```
@@ -211,22 +220,26 @@ For the Email Banner, create a new commit to the `datathon-ops` to upload it to 
 ```bash
 GMAIL_USER='thedatasciencecube@gmail.com'
 GMAIL_PASSWORD='<app-specific-password>'
-EMAIL_BANNER_IMAGE_URL='https://github.com/theDS3/Website/blob/<branch>/src/<folder-path>/email-banner.png?raw=true'
+EMAIL_BANNER_IMAGE_URL='https://github.com/theDS3/Website/blob/datathon-ops/src/<folder-path>/email-banner.png?raw=true'
 ```
 
 #### Steps
 
 To send emails to participants with either Acceptance or Hacker Packages, follow the below steps
 
-1. Clone the `Website` repository and select the `datathon-ops` branch
+1. Clone the `Website` repository and Select the `datathon-ops` branch
 
-2. Configure the above environment variables and Banner Images
+2. Ensure that you have the above `.env.staging` and Email Specific Environmental Variables in the `.env.staging`
 
 3. Update the Templates for `acceptance.tsx` and `hacker-package.tsx`
 
 4. Generate a batch of emails to send
 
-5. Create a Local Server
+5. Start the Local Server using the below command
+
+   ```bash
+   pnpm staging
+   ```
 
 6. Run the following command with the batch of emails
 
@@ -240,7 +253,13 @@ To send emails to participants with either Acceptance or Hacker Packages, follow
 
 Once the Volunteer registration form has been closed, talk to the Events Team to gather the final list of volunteer emails and generate the volunteer logins. This will only work on the local server and not on the Netlify Servers.
 
-Use the below command to create the logins:
+Ensure that you have the above `.env.staging` and to start the local server make use of the below.
+
+```bash
+pnpm staging
+```
+
+Then run the following in a separate terminal
 
 ```bash
  curl --location 'http://localhost:3000/api/volunteer' \
@@ -257,7 +276,7 @@ Once you get a final response, send the emails and passwords to the Events Team 
 
 2. Follow the instructions in Cleanup for [Main Site](https://github.com/theDS3/Website/wiki/Datathon-%E2%80%90-Main-Site#cleanup)
 
-3. Remove all MongoDB Databases: `prod` and `dev`
+3. Remove all MongoDB Databases on Atlas related to `aws-ds3-datathon`
 
 4. Log In to the Netlify using the `devDS3` GitHub Account
 
