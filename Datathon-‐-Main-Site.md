@@ -57,7 +57,7 @@ This page will be similar to the above leaderboard, except it will display the p
 
 1. Sign in to the DS3 Developers [MongoDB Atlas](https://account.mongodb.com/account/login) using the DS3 Developer Google Account
 
-2. Check to see if the `azure-datathon` cluster is active, if it is not activated then activate it
+2. Check to see if the `aws-ds3-datathon` cluster is active, if it is not activated then activate it
 
 3. Go to the Sidebar to look for `Database Access`
 
@@ -69,10 +69,13 @@ This page will be similar to the above leaderboard, except it will display the p
 
 Once official dates have been set for the Datathon then: 
 
-1. Update these 2 variables: `datathonStartDate` && `datathonEndDate`: Crucial for the Leaderboard Page 
+1. Update these 2 variables: `datathonStartDate` && `datathonEndDate` [(Permalink)](https://github.com/theDS3/Website/blob/4d771b423725b2ad1972fdd5a4b3377cf9f9afa3/src/utils/datathon.ts#L3-L4)
+   - Leaderboard Page (except Past) will query and render if a user visits the site during those days
+   - Updates the `robots.txt` to ensure Datathon Pages will be rendered
 2. Create an appropriate Datathon Page:
    - Include the Sponsor Logos and Descriptions
    - Include the Offical Registration Form Link
+   - If the event is to be held with MLH, make use of the MLH [Badge](https://github.com/theDS3/Website/blob/main/src/components/Datathon/MLH/index.tsx) component
 3. Create a new Upcoming Event on the Main Page after the Teams Section for the Datathon
 
 After all the required changes are complete for the Datathon, follow the instructions in the [CONTRIBUTING.md](https://github.com/theDS3/Website/blob/main/CONTRIBUTING.md) to deploy it to the development site and once you have a final sign-off you are free to deploy to the production site.
@@ -87,29 +90,34 @@ After all the required changes are complete for the Datathon, follow the instruc
 
 4. Click `Unlock to start auto publishing` Button
 
-5. Merge the new changes from `dev` to `main`
+5. Click the `Site Configuration` Tab on the Sidebar then `Environmental Variables` on the smaller sidebar
 
-6. Monitor the Deploy
-
-4. Update the Environmental Variables on Netlify used to access MongoDB Atlas: Crucial for the Leaderboard Page
+6. Update the Environmental Variables on Netlify used to access MongoDB Atlas: Crucial for the Leaderboard Page
    - Generate the `<PASSWORD>` for the Database User `netlify-datathon-leaderboard` and use it below
    - For Development Site:
 
       ```bash
-      MONGO_URI='mongodb+srv://netlify-datathon-leaderboard:<PASSWORD>@azure-datathon.qzzfe1n.mongodb.net/?retryWrites=true&w=majority'
+      MONGO_URI='mongodb+srv://netlify-datathon-leaderboard:<PASSWORD>@aws-ds3-datathon.gjox5mc.mongodb.net/?retryWrites=true&w=majority&appName=aws-ds3-datathon'
       MONGO_DB='dev'
       ```
 
    - For Production Site:
 
       ```bash
-      MONGO_URI='mongodb+srv://netlify-datathon-leaderboard:<PASSWORD>@azure-datathon.qzzfe1n.mongodb.net/?retryWrites=true&w=majority'
+      MONGO_URI='mongodb+srv://netlify-datathon-leaderboard:<PASSWORD>@aws-ds3-datathon.gjox5mc.mongodb.net/?retryWrites=true&w=majority&appName=aws-ds3-datathon'
       MONGO_DB='prod'
       ```
 
+7. Create a new PR from `dev` to `main`
+
+8. Merge the new changes from `dev` to `main` once approved, this will cause the Netlify CD pipeline to initiate
+
+9. Monitor the Deploy
+
 # Cleanup
 
-1. Update these 2 variables: `datathonStartDate` && `datathonEndDate`: Crucial for the Leaderboard Page to show the current text
+1. Update these 2 variables: `datathonStartDate` && `datathonEndDate`:
+   - Ensures the users are unable to pull new data from DB after the event is over
 
 2. Replace the Datathon Page with a CountDownTimer to build anticipation for the next Datathon
 
