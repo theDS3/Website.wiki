@@ -41,7 +41,7 @@ If the Datathon is expected to have In-Person Events, you must create a new comm
    NEXT_PUBLIC_VALIDATION_SECRET='insert-validation-secret'
 
    # MongoDB Congifurations
-   MONGO_URI='mongodb+srv://netlify-datathon-admin:<PASSWORD>@azure-datathon.qzzfe1n.mongodb.net/?retryWrites=true&w=majority'
+   MONGO_URI='mongodb+srv://netlify-datathon-admin:<PASSWORD>@aws-ds3-datathon.gjox5mc.mongodb.net/?retryWrites=true&w=majority&appName=aws-ds3-datathon'
    MONGO_DB='prod'
 
    # Next-Auth Configurations
