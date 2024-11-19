@@ -88,7 +88,7 @@ function onSubmit(e) {
 7. Click **Add Trigger**.
 8. When the Modal pops up, ensure the options are as follows and click **Save** to deploy it.
 
-![image](https://github.com/theDS3/Website/assets/32755895/19156f58-cdf6-4b61-8ca9-5ec8cea7e8a2)
+![Google Forms Script Trigger](https://github.com/user-attachments/assets/e71a8c49-bf18-4d07-b7c3-1b7ff5459729)
 
 ## Cleanup
 
