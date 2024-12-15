@@ -170,7 +170,7 @@ Datathon-Emails/
     └── datathon.png
 ```
 #### Steps
-1. Create a new folder called `Datathon-Emails`
+1. Create a new folder called `Datathon-Emails`.
 
    ```bash
    mkdir Datathon-Emails
@@ -186,7 +186,7 @@ Datathon-Emails/
 
    ```json
    "scripts": {
-     "dev": "email dev",
+     "email": "email dev --dir src/components/Emails",
      "export": "email export"
    }
    ```
